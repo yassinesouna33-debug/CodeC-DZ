@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أكاديمية لغة C - تعلم برمجة سي لطلاب السنة الأولى في علوم الحاسوب">
+    <title>C-Academy | أكاديمية لغة C</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">الانتقال إلى المحتوى الرئيسي</a>
+
+    <!-- Sticky Header -->
+    <header class="header" role="banner">
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="C-Academy - الصفحة الرئيسية">
+                <span class="logo-icon">C</span>
+                <span class="logo-text">C-Academy</span>
+                <span class="logo-arabic">أكاديمية لغة C</span>
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="فتح القائمة">
+                <span class="hamburger"></span>
+            </button>
+
+            <nav id="main-nav" class="nav" role="navigation" aria-label="التنقل الرئيسي">
+                <ul class="nav-list">
+                    <li><a href="#lessons" class="nav-link">الدروس</a></li>
+                    <li><a href="#exercises" class="nav-link">تمارين TD</a></li>
+                    <li><a href="#quiz" class="nav-link">اختبار تفاعلي</a></li>
+                    <li><a href="#about" class="nav-link">عن المطور</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الداكن/الفاتح" aria-pressed="false">
+                    <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-title" class="hero-title">مرحباً بكم في أكاديمية لغة C</h1>
+                    <p class="hero-subtitle">منصة تعليمية متكاملة لطلاب السنة الأولى في علوم الحاسوب</p>
+                    <p class="hero-description">تعلم أساسيات برمجة C من الصفر مع دروس مبسطة، تمارين عملية، واختبارات تفاعلية مصممة خصيصاً للمبتدئين.</p>
+                    <div class="hero-actions">
+                        <a href="#lessons" class="btn btn-primary">ابدأ التعلم الآن</a>
+                        <a href="#exercises" class="btn btn-secondary">تصفح التمارين</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">دروس أساسية</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">6+</span>
+                            <span class="stat-label">تمارين عملية</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">10</span>
+                            <span class="stat-label">أسئلة اختبار</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="code-preview">
+                        <div class="code-preview-header">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <pre class="code-preview-content"><code>#include <stdio.h>
+
+int main() {
+    printf("مرحباً بالعالم!\n");
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lessons Section -->
+        <section id="lessons" class="lessons" aria-labelledby="lessons-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="lessons-title" class="section-title">الدروس الأساسية</h2>
+                    <p class="section-subtitle">ثلاثة دروس تغطي أساسيات لغة C لتبدأ رحلتك في البرمجة</p>
+                </header>
+
+                <div class="lessons-grid">
+                    <!-- Lesson 1: Basic Structure -->
+                    <article class="lesson-card" aria-labelledby="lesson1-title">
+                        <div class="lesson-header">
+                            <span class="lesson-number">01</span>
+                            <h3 id="lesson1-title" class="lesson-title">بنية البرنامج الأساسية</h3>
+                        </div>
+                        <div class="lesson-content">
+                            <p class="lesson-text">كل برنامج C يبدأ بتنفيذ الدالة <code>main()</code>. نستخدم <code>#include <stdio.h></code> لتضمين مكتبة الإدخال/الإخراج القياسية، و <code>printf()</code> لطباعة النصوص على الشاشة.</p>
+
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span class="code-filename">basic_structure.c</span>
+                                    <button class="copy-btn" data-code="basic-code-1" aria-label="نسخ الكود">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>نسخ</span>
+                                    </button>
+                                </div>
+                                <pre id="basic-code-1" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    // طباعة رسالة ترحيب
+    printf("مرحباً بك في عالم برمجة C!\n");
+
+    // طباعة رقم
+    printf("رقم الدرس: %d\n", 1);
+
+    return 0; // نهاية ناجحة للبرنامج
+}</code></pre>
+                            </div>
+
+                            <div class="lesson-key-points">
+                                <h4>نقاط رئيسية:</h4>
+                                <ul>
+                                    <li><code>#include <stdio.h></code> - تضمين مكتبة الإدخال/الإخراج</li>
+                                    <li><code>int main()</code> - نقطة بداية تنفيذ البرنامج</li>
+                                    <li><code>printf()</code> - دالة للطباعة على الشاشة</li>
+                                    <li><code>return 0;</code> - إرجاع قيمة نجاح للنظام</li>
+                                    <li><code>// تعليق</code> - تعليقات سطر واحد</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lesson 2: Conditionals -->
+                    <article class="lesson-card" aria-labelledby="lesson2-title">
+                        <div class="lesson-header">
+                            <span class="lesson-number">02</span>
+                            <h3 id="lesson2-title" class="lesson-title">الجمل الشرطية (if / else)</h3>
+                        </div>
+                        <div class="lesson-content">
+                            <p class="lesson-text">تسمح الجمل الشرطية بتنفيذ كود معين فقط عند تحقق شرط محدد. نستخدم <code>if</code> للشرط، و <code>else</code> للحالة البديلة، و <code>else if</code> لشروط متعددة.</p>
+
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span class="code-filename">conditionals.c</span>
+                                    <button class="copy-btn" data-code="basic-code-2" aria-label="نسخ الكود">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>نسخ</span>
+                                    </button>
+                                </div>
+                                <pre id="basic-code-2" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int number;
+
+    printf("أدخل رقمًا: ");
+    scanf("%d", &number);
+
+    if (number > 0) {
+        printf("الرقم موجب\n");
+    } else if (number < 0) {
+        printf("الرقم سالب\n");
+    } else {
+        printf("الرقم يساوي صفر\n    }
+    }
+
+    // مثال عملي: فحص العدد زوجي أم فردي
+    if (number % 2 == 0) {
+        printf("%d عدد زوجي\n", number);
+    } else {
+        printf("%d عدد فردي\n", number);
+    }
+
+    return 0;
+}</code></pre>
+                            </div>
+
+                            <div class="lesson-key-points">
+                                <h4>عامل المقارنة الشائعة:</h4>
+                                <ul>
+                                    <li><code>==</code> يساوي (مقارنة)</li>
+                                    <li><code>!=</code> لا يساوي</li>
+                                    <li><code>></code> أكبر من، <code><</code> أصغر من</li>
+                                    <li><code>>=</code> أكبر أو يساوي، <code><=</code> أصغر أو يساوي</li>
+                                    <li><code>&&</code> و (AND المنطقي)</li>
+                                    <li><code>||</code> أو (OR المنطقي)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lesson 3: Loops -->
+                    <article class="lesson-card" aria-labelledby="lesson3-title">
+                        <div class="lesson-header">
+                            <span class="lesson-number">03</span>
+                            <h3 id="lesson3-title" class="lesson-title">الحلقات التكرارية (for / while)</h3>
+                        </div>
+                        <div class="lesson-content">
+                            <p class="lesson-text">تستخدم الحلقات لتكرار تنفيذ كتلة من الكود عدة مرات. حلقة <code>for</code> مثالية عندما تعرف عدد التكرارات مسبقاً، بينما <code>while</code> تستخدم عندما يعتمد التكرار على شرط يتحقق أثناء التنفيذ.</p>
+
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span class="code-filename">loops.c</span>
+                                    <button class="copy-btn" data-code="basic-code-3" aria-label="نسخ الكود">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>نسخ</span>
+                                    </button>
+                                </div>
+                                <pre id="basic-code-3" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    // حلقة for - طباعة الأرقام من 1 إلى 10
+    printf("حلقة for:\n");
+    for (int i = 1; i <= 10; i++) {
+        printf("%d ", i);
+    }
+    printf("\n\n");
+
+    // حلقة while - حساب مجموع الأرقام من 1 إلى 100
+    int sum = 0;
+    int i = 1;
+    while (i <= 100) {
+        sum += i;
+        i++;
+    }
+    printf("مجموع الأرقام من 1 إلى 100 = %d\n\n", sum);
+
+    // حلقة do-while - قائمة بسيطة
+    int choice;
+    do {
+        printf("1. خيار أول\n");
+        printf("2. خيار ثاني\n");
+        printf("3. خروج\n");
+        printf("اختر: ");
+        scanf("%d", &choice);
+    } while (choice != 3);
+
+    return 0;
+}</code></pre>
+                            </div>
+
+                            <div class="lesson-key-points">
+                                <h4>مقارنة الحلقات:</h4>
+                                <ul>
+                                    <li><strong>for</strong>: تهيئة، شرط، تحديث - في سطر واحد</li>
+                                    <li><strong>while</strong>: تتحقق من الشرط قبل كل تكرار</li>
+                                    <li><strong>do-while</strong>: تنفذ مرة واحدة على الأقل ثم تتحقق</li>
+                                    <li><code>break</code> للخروج من الحلقة فوراً</li>
+                                    <li><code>continue</code> لتخطي التكرار الحالي</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TD Exercises Section -->
+        <section id="exercises" class="exercises" aria-labelledby="exercises-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="exercises-title" class="section-title">تمارين TD عملية</h2>
+                    <p class="section-subtitle">تمارين مصممة لطلاب السنة الأولى لتعزيز المفاهيم الأساسية</p>
+                </header>
+
+                <div class="exercises-grid">
+                    <!-- Exercise 1 -->
+                    <article class="exercise-card" aria-labelledby="ex1-title">
+                        <header class="exercise-header">
+                            <span class="exercise-badge">تمرين 1</span>
+                            <h3 id="ex1-title" class="exercise-title">فحص العدد: زوجي أم فردي؟</h3>
+                        </header>
+                        <div class="exercise-content">
+                            <p class="exercise-problem">اكتب برنامجاً يطلب من المستخدم إدخال عدد صحيح، ثم يطبع ما إذا كان هذا العدد <strong>زوجياً</strong> أم <strong>فردياً</strong>.</p>
+
+                            <div class="exercise-hints">
+                                <h4>تلميحات:</h4>
+                                <ul>
+                                    <li>استخدم عامل الباقي <code>%</code> مع الرقم 2</li>
+                                    <li>إذا كان <code>number % 2 == 0</code> فالعدد زوجي</li>
+                                    <li>لا تنسَ <code>#include <stdio.h></code> و <code>scanf()</code></li>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" aria-expanded="false" aria-controls="solution-1">
+                                <span class="toggle-text">إظهار الحل</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div id="solution-1" class="solution hidden" role="region" aria-label="حل التمرين 1">
+                                <div class="solution-header">
+                                    <span>الحل النموذجي</span>
+                                    <button class="copy-btn" data-code="ex1-solution" aria-label="نسخ الحل">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    </button>
+                                </div>
+                                <pre id="ex1-solution" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int number;
+
+    printf("أدخل عدداً صحيحاً: ");
+    scanf("%d", &number);
+
+    if (number % 2 == 0) {
+        printf("%d عدد زوجي\n", number);
+    } else {
+        printf("%d عدد فردي\n", number);
+    }
+
+    return 0;
+}</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exercise 2 -->
+                    <article class="exercise-card" aria-labelledby="ex2-title">
+                        <header class="exercise-header">
+                            <span class="exercise-badge">تمرين 2</span>
+                            <h3 id="ex2-title" class="exercise-title">إيجاد الأكبر من ثلاثة أعداد</h3>
+                        </header>
+                        <div class="exercise-content">
+                            <p class="exercise-problem">اكتب برنامجاً يطلب من المستخدم إدخال <strong>ثلاثة أعداد صحيحة</strong>، ثم يجد ويطبع الأكبر بينها.</p>
+
+                            <div class="exercise-hints">
+                                <h4>تلميحات:</h4>
+                                <ul>
+                                    <li>استخدم متغير <code>max</code> لتخزين الأكبر مؤقتاً</li>
+                                    <li>قارن كل عدد مع <code>max</code> وحدثها إذا لزم</li>
+                                    <li>يمكن استخدام <code>if</code> متداخلة أو <code>&&</code></li>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" aria-expanded="false" aria-controls="solution-2">
+                                <span class="toggle-text">إظهار الحل</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div id="solution-2" class="solution hidden" role="region" aria-label="حل التمرين 2">
+                                <div class="solution-header">
+                                    <span>الحل النموذجي</span>
+                                    <button class="copy-btn" data-code="ex2-solution" aria-label="نسخ الحل">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    </button>
+                                </div>
+                                <pre id="ex2-solution" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int a, b, c, max;
+
+    printf("أدخل العدد الأول: ");
+    scanf("%d", &a);
+    printf("أدخل العدد الثاني: ");
+    scanf("%d", &b);
+    printf("أدخل العدد الثالث: ");
+    scanf("%d", &c);
+
+    max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+
+    printf("الأكبر هو: %d\n", max);
+
+    return 0;
+}</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exercise 3 -->
+                    <article class="exercise-card" aria-labelledby="ex3-title">
+                        <header class="exercise-header">
+                            <span class="exercise-badge">تمرين 3</span>
+                            <h3 id="ex3-title" class="exercise-title">مجموع الأرقام من 1 إلى N</h3>
+                        </header>
+                        <div class="exercise-content">
+                            <p class="exercise-problem">اكتب برنامجاً يطلب من المستخدم إدخال رقم <strong>N</strong>، ثم يحسب ويطبع مجموع جميع الأرقام من 1 إلى N باستخدام حلقة تكرارية.</p>
+
+                            <div class="exercise-hints">
+                                <h4>تلميحات:</h4>
+                                <ul>
+                                    <li>استخدم حلقة <code>for</code> أو <code>while</code></li>
+                                    <li>هيّئ متغير <code>sum = 0</code> قبل الحلقة</li>
+                                    <li>في كل تكرار: <code>sum += i</code></li>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" aria-expanded="false" aria-controls="solution-3">
+                                <span class="toggle-text">إظهار الحل</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div id="solution-3" class="solution hidden" role="region" aria-label="حل التمرين 3">
+                                <div class="solution-header">
+                                    <span>الحل النموذجي</span>
+                                    <button class="copy-btn" data-code="ex3-solution" aria-label="نسخ الحل">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    </button>
+                                </div>
+                                <pre id="ex3-solution" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    printf("أدخل رقم N: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        sum += i;
+    }
+
+    printf("مجموع الأرقام من 1 إلى %d = %d\n", n, sum);
+
+    // يمكن أيضاً استخدام الصيغة الرياضية: n*(n+1)/2
+    printf("باستخدام الصيغة: %d\n", n * (n + 1) / 2);
+
+    return 0;
+}</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exercise 4 -->
+                    <article class="exercise-card" aria-labelledby="ex4-title">
+                        <header class="exercise-header">
+                            <span class="exercise-badge">تمرين 4</span>
+                            <h3 id="ex4-title" class="exercise-title">جدول الضرب</h3>
+                        </header>
+                        <div class="exercise-content">
+                            <p class="exercise-problem">اكتب برنامجاً يطبع <strong>جدول ضرب</strong> رقم يدخله المستخدم (من 1 إلى 10).</p>
+
+                            <div class="exercise-hints">
+                                <h4>تلميحات:</h4>
+                                <ul>
+                                    <li>حلقة <code>for</code> من 1 إلى 10</li>
+                                    <li>اطبع: <code>number x i = result</code></li>
+                                    <li>استخدم <code>\n</code> للسطر الجديد</li>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" aria-expanded="false" aria-controls="solution-4">
+                                <span class="toggle-text">إظهار الحل</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div id="solution-4" class="solution hidden" role="region" aria-label="حل التمرين 4">
+                                <div class="solution-header">
+                                    <span>الحل النموذجي</span>
+                                    <button class="copy-btn" data-code="ex4-solution" aria-label="نسخ الحل">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    </button>
+                                </div>
+                                <pre id="ex4-solution" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int number;
+
+    printf("أدخل رقماً لجدول الضرب: ");
+    scanf("%d", &number);
+
+    printf("جدول ضرب %d:\n", number);
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exercise 5 -->
+                    <article class="exercise-card" aria-labelledby="ex5-title">
+                        <header class="exercise-header">
+                            <span class="exercise-badge">تمرين 5</span>
+                            <h3 id="ex5-title" class="exercise-title">عكس رقم (Reverse Number)</h3>
+                        </header>
+                        <div class="exercise-content">
+                            <p class="exercise-problem">اكتب برنامجاً يأخذ رقمًا صحيحاً من المستخدم ويطبع <strong>عكس هذا الرقم</strong>. مثال: 1234 يصبح 4321.</p>
+
+                            <div class="exercise-hints">
+                                <h4>تلميحات:</h4>
+                                <ul>
+                                    <li>استخدم حلقة <code>while</code> مع شرط <code>number != 0</code></li>
+                                    <li>استخرج آخر رقم: <code>digit = number % 10</code></li>
+                                    <li>ابنِ الرقم المقلوب: <code>reversed = reversed * 10 + digit</code></li>
+                                    <li>احذف آخر رقم: <code>number /= 10</code></li>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" aria-expanded="false" aria-controls="solution-5">
+                                <span class="toggle-text">إظهار الحل</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div id="solution-5" class="solution hidden" role="region" aria-label="حل التمرين 5">
+                                <div class="solution-header">
+                                    <span>الحل النموذجي</span>
+                                    <button class="copy-btn" data-code="ex5-solution" aria-label="نسخ الحل">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    </button>
+                                </div>
+                                <pre id="ex5-solution" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int number, reversed = 0, digit;
+
+    printf("أدخل رقمًا: ");
+    scanf("%d", &number);
+
+    int original = number;
+
+    while (number != 0) {
+        digit = number % 10;
+        reversed = reversed * 10 + digit;
+        number /= 10;
+    }
+
+    printf("عكس %d هو: %d\n", original, reversed);
+
+    return 0;
+}</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exercise 6 -->
+                    <article class="exercise-card" aria-labelledby="ex6-title">
+                        <header class="exercise-header">
+                            <span class="exercise-badge">تمرين 6</span>
+                            <h3 id="ex6-title" class="exercise-title">حساب المضروب (Factorial)</h3>
+                        </header>
+                        <div class="exercise-content">
+                            <p class="exercise-problem">اكتب برنامجاً يحسب <strong>المضروب (Factorial)</strong> لعدد صحيح غير سالب يدخله المستخدم. <code>n! = n × (n-1) × ... × 1</code> و <code>0! = 1</code>.</p>
+
+                            <div class="exercise-hints">
+                                <h4>تلميحات:</h4>
+                                <ul>
+                                    <li>استخدم متغير <code>factorial = 1</code> (وليس 0!)</li>
+                                    <li>حلقة <code>for</code> من 1 إلى n</li>
+                                    <li>في كل تكرار: <code>factorial *= i</code></li>
+                                    <li>انتبه: المضروب يكبر بسرعة، استخدم <code>long long</code></li>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" aria-expanded="false" aria-controls="solution-6">
+                                <span class="toggle-text">إظهار الحل</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div id="solution-6" class="solution hidden" role="region" aria-label="حل التمرين 6">
+                                <div class="solution-header">
+                                    <span>الحل النموذجي</span>
+                                    <button class="copy-btn" data-code="ex6-solution" aria-label="نسخ الحل">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    </button>
+                                </div>
+                                <pre id="ex6-solution" class="code-content" dir="ltr"><code>#include <stdio.h>
+
+int main() {
+    int n;
+    long long factorial = 1;
+
+    printf("أدخل رقمًا غير سالب: ");
+    scanf("%d", &n);
+
+    if (n < 0) {
+        printf("خطأ: المضروب غير معرف للأعداد السالبة\n");
+        return 1;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        factorial *= i;
+    }
+
+    printf("%d! = %lld\n", n, factorial);
+
+    return 0;
+}</code></pre>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz" class="quiz" aria-labelledby="quiz-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="quiz-title" class="section-title">اختبار تفاعلي</h2>
+                    <p class="section-subtitle">اختبر معرفتك بأساسيات لغة C - 10 أسئلة متعددة الخيارات</p>
+                </header>
+
+                <div class="quiz-intro" id="quiz-intro">
+                    <div class="quiz-rules">
+                        <h3>تعليمات الاختبار:</h3>
+                        <ul>
+                            <li>يحتوي الاختبار على <strong>10 أسئلة</strong> متعددة الخيارات</li>
+                            <li>اختر الإجابة الصحيحة لكل سؤال</li>
+                            <li>اضغط "إرسال الإجابات" في النهاية لرؤية نتيجتك</li>
+                            <li>ستحصل على تغذية راجعة فورية لكل سؤال</li>
+                        </ul>
+                    </div>
+                    <button id="start-quiz" class="btn btn-primary btn-large">بدء الاختبار</button>
+                </div>
+
+                <form id="quiz-form" class="quiz-form hidden" aria-live="polite">
+                    <div class="quiz-progress">
+                        <span id="progress-text">سؤال 1 من 10</span>
+                        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-questions" class="quiz-questions"></div>
+
+                    <div class="quiz-actions">
+                        <button type="submit" class="btn btn-primary btn-large" id="submit-quiz">إرسال الإجابات</button>
+                    </div>
+                </form>
+
+                <div id="quiz-results" class="quiz-results hidden" aria-live="polite">
+                    <div class="results-header">
+                        <h3>نتائج الاختبار</h3>
+                        <div class="score-display">
+                            <span id="final-score" class="score-number">0</span>
+                            <span class="score-total">/ 10</span>
+                        </div>
+                    </div>
+                    <div id="results-feedback" class="results-feedback"></div>
+                    <div class="results-actions">
+                        <button id="retry-quiz" class="btn btn-primary">إعادة الاختبار</button>
+                        <button id="review-answers" class="btn btn-secondary">مراجعة الإجابات</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Developer Section -->
+        <section id="about" class="about" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="about-title" class="section-title">عن المطور</h2>
+                </header>
+
+                <div class="about-content">
+                    <div class="about-card">
+                        <div class="about-avatar" aria-hidden="true">
+                            <span>YH</span>
+                        </div>
+                        <div class="about-info">
+                            <h3>Yassine Hemailia</h3>
+                            <p class="about-role">مطور ويب ومُدرّس برمجة</p>
+                            <p class="about-bio">مطور شغوف بإنشاء أدوات تعليمية تفاعلية تساعد الطلاب على تعلم البرمجة بسهولة ومتعة. أؤمن بأن التعليم الجيد يجب أن يكون متاحاً للجميع، باللغة العربية وبأحدث تقنيات الويب.</p>
+
+                            <div class="about-skills">
+                                <span class="skill-tag">C</span>
+                                <span class="skill-tag">HTML/CSS/JS</span>
+                                <span class="skill-tag">Arabic RTL</span>
+                                <span class="skill-tag">Education Tech</span>
+                            </div>
+
+                            <div class="about-links">
+                                <a href="#" class="btn btn-outline" aria-label="GitHub">GitHub</a>
+                                <a href="#" class="btn btn-outline" aria-label="LinkedIn">LinkedIn</a>
+                                <a href="#" class="btn btn-outline" aria-label="Email">البريد الإلكتروني</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-info">
+                        <h4>حول مشروع C-Academy</h4>
+                        <p>تم تطوير هذه المنصة التعليمية خصيصاً لطلاب السنة الأولى في علوم الحاسوب الناطقين بالعربية. توفر المنصة:</p>
+                        <ul>
+                            <li>دروس مبسطة ومكتوبة بالعربية الفصحى</li>
+                            <li>أمثلة كود باللغة الإنجليزية (LTR) مع أزرار نسخ</li>
+                            <li>تمارين عملية مع حلول قابلة للإظهار/الإخفاء</li>
+                            <li>اختبار تفاعلي مع تغذية راجعة فورية</li>
+                            <li>دعم كامل للوضع الداكن/الفاتح</li>
+                            <li>تصميم متجاوب يعمل على جميع الأجهزة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">C</span>
+                    <span>C-Academy</span>
+                </div>
+                <p class="footer-copyright">&copy; 2025 C-Academy. جميع الحقوق محفوظة.</p>
+                <p class="footer-credit">تم التطوير بواسطة <strong>Yassine Hemailia</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
